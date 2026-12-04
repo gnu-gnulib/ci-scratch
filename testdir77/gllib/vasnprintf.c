@@ -7735,7 +7735,10 @@ VASNPRINTF (DCHAR_T *resultbuf, size_t *lengthp,
                               else
 # endif
                                 {
-                                  pad_ptr = (*rp == '-' ? rp + 1 : rp);
+                                  pad_ptr =
+                                    (*rp == '-' || *rp == '+' || *rp == ' '
+                                     ? rp + 1
+                                     : rp);
                                   /* No zero-padding of "inf" and "nan".  */
                                   if ((*pad_ptr >= 'A' && *pad_ptr <= 'Z')
                                       || (*pad_ptr >= 'a' && *pad_ptr <= 'z'))
