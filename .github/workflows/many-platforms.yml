@@ -654,7 +654,11 @@ jobs:
       - run: ls -l
       - run: echo "$PATH"
       - run: ls -l /usr/bin
-      - run: find '/cygdrive/c/Program Files (x86)' -name cl.exe -o -name clang-cl.exe
+      - run: find '/cygdrive/c/Program Files (x86)' -name cl.exe -o -name clang-cl.exe || :
+      - run: find '/cygdrive/c/Program Files' -name cl.exe -o -name clang-cl.exe || :
+      - run: ls -l '/cygdrive/c/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/llvm/x64/bin' || :
+      - run: ls -l '/cygdrive/c/Program Files/LLVM/bin' || :
+      - run: ls -l '/cygdrive/c/Program Files (x86)/LLVM/bin' || :
       - run: |
           wget -O ar-lib "${gnulib_url_prefix}build-aux/ar-lib"
           wget -O compile "${gnulib_url_prefix}build-aux/compile"
