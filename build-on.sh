@@ -44,6 +44,7 @@ done
 
 # Plain compilation of a single program.
 #${CC-gcc} -Wall -o foo foo.c || exit 1; ./foo; exit $?
+${CC-gcc} -c -o ari.obj ari_asm_i386-macro.c; exit $?
 
 # We expect to find the sources in the repository.
 # testdir1: iconv problem on macOS 14.
