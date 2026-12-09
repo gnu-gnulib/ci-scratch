@@ -124,7 +124,8 @@ done
 # testdir75: servent
 # testdir76: copy-file
 # testdir77: vasnprintf-posix
-cd testdir77 || exit 1
+# testdir78: setlocale
+cd testdir78 || exit 1
 
 # Bring the time stamps into an order that will not require autoconf, automake, etc. to run again.
 sleep 1; touch `find . -name aclocal.m4 -type f`
