@@ -43,7 +43,7 @@ for prereq in $prerequisites; do
 done
 
 # Plain compilation of a single program.
-${CC-gcc} -Wall -o foo foo.c || exit 1; ./foo; exit $?
+#${CC-gcc} -Wall -o foo foo.c || exit 1; ./foo; exit $?
 
 # We expect to find the sources in the repository.
 # testdir1: iconv problem on macOS 14.
@@ -125,7 +125,8 @@ ${CC-gcc} -Wall -o foo foo.c || exit 1; ./foo; exit $?
 # testdir76: copy-file
 # testdir77: vasnprintf-posix
 # testdir78: setlocale
-cd testdir78 || exit 1
+# testdir79: snprintf-posix
+cd testdir79 || exit 1
 
 # Bring the time stamps into an order that will not require autoconf, automake, etc. to run again.
 sleep 1; touch `find . -name aclocal.m4 -type f`
