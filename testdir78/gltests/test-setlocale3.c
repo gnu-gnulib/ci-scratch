@@ -44,7 +44,14 @@ main ()
   ret = setlocale (LC_ALL, "en_US.EBCDIC-US");
   ASSERT (ret == NULL);
   ret = setlocale (LC_ALL, "vi_VN.CP1258");
+  /* Cygwin has a working vi_VN.CP1258 locale.  It has a 1:1 character mapping.
+     Its wchar_t values are Unicode characters.  For byte sequences such as
+     0x41 0xD2 it produces decomposed Unicode character sequences; this
+     shouldn't be a problem in practice.
+     Similarly, native Windows has a working Vietnamese_Vietnam.1258 locale.  */
+#if !(defined __CYGWIN__ || (defined _WIN32 && !defined __CYGWIN))
   ASSERT (ret == NULL);
+#endif
   ret = setlocale (LC_ALL, "vi_VN.TCVN5712-1");
   ASSERT (ret == NULL);
   ret = setlocale (LC_ALL, "ja_JP.SHIFT_JIS");
@@ -57,7 +64,12 @@ main ()
   /* Check encodings where a single multibyte sequence corresponds to a sequence
      of two or more Unicode characters.  */
   ret = setlocale (LC_ALL, "zh_HK.BIG5-HKSCS");
+  /* Old glibc versions, like glibc 2.5, implemented BIG5-HKSCS as BIG5.
+     NetBSD has a working zh_HK.BIG5-HKSCS locale.  Its wchar_t values are not
+     Unicode characters.  */
+#if !((__GLIBC__ == 2 && __GLIBC_MINOR__ < 12) || defined __NetBSD__)
   ASSERT (ret == NULL);
+#endif
   ret = setlocale (LC_ALL, "ja_JP.EUC-JISX0213");
   ASSERT (ret == NULL);
   ret = setlocale (LC_ALL, "ta_IN.TSCII");

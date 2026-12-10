@@ -9573,8 +9573,8 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
       echo "$as_me:9573: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
-      # On Linux with glibc >= 2.34, libc contains the fully functional
-      # pthread functions.
+      # On Linux with glibc >= 2.34, and on Hurd with glibc >= 2.43, libc
+      # contains the fully functional pthread functions.
       case $host_os in #(
   linux*) :
 
@@ -9596,10 +9596,30 @@ fi
 rm -rf conftest*
 
           ;; #(
+  gnu*) :
+
+          cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <features.h>
+             #ifdef __GNU_LIBRARY__
+              #if (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 43) || (__GLIBC__ > 2)
+               Lucky user
+              #endif
+             #endif
+
+_ACEOF
+if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
+  $EGREP_TRADITIONAL "Lucky user" >/dev/null 2>&1
+then :
+  gl_pthread_in_glibc=yes
+fi
+rm -rf conftest*
+
+          ;; #(
   *) :
      ;;
 esac
-      echo "$as_me:9602: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:9622: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -9851,7 +9871,7 @@ fi
 fi
 
 fi
-      echo "$as_me:9854: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:9874: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -13062,12 +13082,12 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
         LIBS="$saved_LIBS"
         test $gl_pthread_api = yes && break
       done
-      echo "$as_me:13065: gl_pthread_api=$gl_pthread_api" >&5
-      echo "$as_me:13066: LIBPTHREAD=$LIBPTHREAD" >&5
+      echo "$as_me:13085: gl_pthread_api=$gl_pthread_api" >&5
+      echo "$as_me:13086: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
-      # On Linux with glibc >= 2.34, libc contains the fully functional
-      # pthread functions.
+      # On Linux with glibc >= 2.34, and on Hurd with glibc >= 2.43, libc
+      # contains the fully functional pthread functions.
       case $host_os in #(
   linux*) :
 
@@ -13089,10 +13109,30 @@ fi
 rm -rf conftest*
 
           ;; #(
+  gnu*) :
+
+          cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <features.h>
+             #ifdef __GNU_LIBRARY__
+              #if (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 43) || (__GLIBC__ > 2)
+               Lucky user
+              #endif
+             #endif
+
+_ACEOF
+if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
+  $EGREP_TRADITIONAL "Lucky user" >/dev/null 2>&1
+then :
+  gl_pthread_in_glibc=yes
+fi
+rm -rf conftest*
+
+          ;; #(
   *) :
      ;;
 esac
-      echo "$as_me:13095: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:13135: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -13344,7 +13384,7 @@ fi
 fi
 
 fi
-      echo "$as_me:13347: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:13387: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -13634,12 +13674,12 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
         LIBS="$saved_LIBS"
         test $gl_pthread_api = yes && break
       done
-      echo "$as_me:13637: gl_pthread_api=$gl_pthread_api" >&5
-      echo "$as_me:13638: LIBPTHREAD=$LIBPTHREAD" >&5
+      echo "$as_me:13677: gl_pthread_api=$gl_pthread_api" >&5
+      echo "$as_me:13678: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
-      # On Linux with glibc >= 2.34, libc contains the fully functional
-      # pthread functions.
+      # On Linux with glibc >= 2.34, and on Hurd with glibc >= 2.43, libc
+      # contains the fully functional pthread functions.
       case $host_os in #(
   linux*) :
 
@@ -13661,10 +13701,30 @@ fi
 rm -rf conftest*
 
           ;; #(
+  gnu*) :
+
+          cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+#include <features.h>
+             #ifdef __GNU_LIBRARY__
+              #if (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 43) || (__GLIBC__ > 2)
+               Lucky user
+              #endif
+             #endif
+
+_ACEOF
+if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
+  $EGREP_TRADITIONAL "Lucky user" >/dev/null 2>&1
+then :
+  gl_pthread_in_glibc=yes
+fi
+rm -rf conftest*
+
+          ;; #(
   *) :
      ;;
 esac
-      echo "$as_me:13667: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:13727: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -13916,7 +13976,7 @@ fi
 fi
 
 fi
-      echo "$as_me:13919: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:13979: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -27792,7 +27852,8 @@ printf '%s\n' "#define NEED_SETLOCALE_IMPROVED $NEED_SETLOCALE_IMPROVED" >>confd
 
       NEED_SETLOCALE_SANITIZING=0
   case "$host_os" in
-    *-gnu* | gnu*) NEED_SETLOCALE_SANITIZING=1 ;;
+    *-gnu* | gnu*)      NEED_SETLOCALE_SANITIZING=1 ;;
+    *-musl* | midipix*) NEED_SETLOCALE_SANITIZING=1 ;;
   esac
 
 printf '%s\n' "#define NEED_SETLOCALE_SANITIZING $NEED_SETLOCALE_SANITIZING" >>confdefs.h
@@ -27836,6 +27897,7 @@ fi
   fi
 
   if test -z "$GL_COND_OBJ_SETLOCALE_TRUE"; then :
+
 
 
         :
