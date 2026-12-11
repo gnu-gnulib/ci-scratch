@@ -23,9 +23,17 @@
 #include "signature.h"
 SIGNATURE_CHECK (snprintf, int, (char *, size_t, char const *, ...));
 
+#include <locale.h>
 #include <string.h>
+#include <wchar.h>
 
 #include "macros.h"
+
+#if defined _WIN32 && !defined __CYGWIN__
+# define LOCALE1 "English_United States.1252"
+#else
+# define LOCALE1 "en_US.UTF-8"
+#endif
 
 int
 main ()
@@ -67,19 +75,31 @@ main ()
     ASSERT (retval == strlen (result));
   }
 
+  /* Tell GCC not to warn here.  */
+#if (defined __clang__ ? __clang_major__ >= 18 : __GNUC__ >= 7)
+# pragma GCC diagnostic ignored "-Wformat-truncation"
+#endif
+
   /* Check that in case of failure, the output buffer is NUL-terminated.
      This is not required by ISO C nor by POSIX, but is common behaviour across
      all platforms except native Windows with MSVCRT.
      This property is useful for applications that (mistakenly) don't check
      the return value of snprintf() and take the contents of the output buffer
      anyway.  */
-#if !(defined _WIN32 && !defined __CYGWIN__ && !defined _UCRT) || 1
   {
     char result[20+1] = "xxxxxxxxxxxxxxxxxxxx";
-    (void) snprintf (result, 20, "xyz%2147483647d", 42);
+    retval = snprintf (result, 20, "xyz%50lc", (wint_t) { 0x8FFFFFFE });
+    ASSERT (retval == -1);
     ASSERT (strlen (buf) < 20);
   }
-#endif
+  /* Likewise in a locale other than the "C" locale.  */
+  if (setlocale (LC_ALL, LOCALE1) != NULL)
+    {
+      char result[20+1] = "xxxxxxxxxxxxxxxxxxxx";
+      retval = snprintf (result, 20, "xyz%50lc", (wint_t) { 0x8FFFFFFE });
+      ASSERT (retval == -1);
+      ASSERT (strlen (buf) < 20);
+    }
 
   return test_exit_status;
 }
