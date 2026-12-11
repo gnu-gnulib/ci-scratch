@@ -86,19 +86,46 @@ main ()
      This property is useful for applications that (mistakenly) don't check
      the return value of snprintf() and take the contents of the output buffer
      anyway.  */
+  const wchar_t invalid[2] = { 0x8FFFFFFE, 0 };
   {
     char result[20+1] = "xxxxxxxxxxxxxxxxxxxx";
-    retval = snprintf (result, 20, "xyz%50lc", (wint_t) { 0x8FFFFFFE });
+    retval = snprintf (result, 20, "xyz%50ls", invalid);
     ASSERT (retval == -1);
-    ASSERT (strlen (buf) < 20);
+    ASSERT (strlen (result) < 20);
+  }
+  {
+    char result[20+1] = "xxxxxxxxxxxxxxxxxxxx";
+    retval = snprintf (result, 20, "xyz%50d%50ls", 42, invalid);
+    ASSERT (retval == -1);
+    ASSERT (strlen (result) < 20);
+  }
+  {
+    char result[20+1] = "xxxxxxxxxxxxxxxxxxxx";
+    retval = snprintf (result, 20, "xyz%50ls%50d", invalid, 42);
+    ASSERT (retval == -1);
+    ASSERT (strlen (result) < 20);
   }
   /* Likewise in a locale other than the "C" locale.  */
   if (setlocale (LC_ALL, LOCALE1) != NULL)
     {
-      char result[20+1] = "xxxxxxxxxxxxxxxxxxxx";
-      retval = snprintf (result, 20, "xyz%50lc", (wint_t) { 0x8FFFFFFE });
-      ASSERT (retval == -1);
-      ASSERT (strlen (buf) < 20);
+      {
+        char result[20+1] = "xxxxxxxxxxxxxxxxxxxx";
+        retval = snprintf (result, 20, "xyz%50ls", invalid);
+        ASSERT (retval == -1);
+        ASSERT (strlen (result) < 20);
+      }
+      {
+        char result[20+1] = "xxxxxxxxxxxxxxxxxxxx";
+        retval = snprintf (result, 20, "xyz%50d%50ls", 42, invalid);
+        ASSERT (retval == -1);
+        ASSERT (strlen (result) < 20);
+      }
+      {
+        char result[20+1] = "xxxxxxxxxxxxxxxxxxxx";
+        retval = snprintf (result, 20, "xyz%50ls%50d", invalid, 42);
+        ASSERT (retval == -1);
+        ASSERT (strlen (result) < 20);
+      }
     }
 
   return test_exit_status;

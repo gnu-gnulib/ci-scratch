@@ -2604,7 +2604,7 @@ EXTRA_DIST += warn-on-use.h
 
 TESTS += test-snprintf-posix test-snprintf
 noinst_PROGRAMS += test-snprintf-posix test-snprintf
-
+test_snprintf_LDADD = $(LDADD) $(SETLOCALE_LIB)
 EXTRA_DIST += test-snprintf-posix.c test-snprintf-posix.h test-snprintf.c minus-zero.h infinity.h signature.h macros.h
 
 ## end   gnulib module snprintf-posix-tests
@@ -2613,7 +2613,7 @@ EXTRA_DIST += test-snprintf-posix.c test-snprintf-posix.h test-snprintf.c minus-
 
 TESTS += test-snprintf
 noinst_PROGRAMS += test-snprintf
-
+test_snprintf_LDADD = $(LDADD) $(SETLOCALE_LIB)
 EXTRA_DIST += test-snprintf.c signature.h macros.h
 
 ## end   gnulib module snprintf-tests
