@@ -1614,6 +1614,10 @@
    large precisions without arbitrary bounds. */
 #undef NEED_PRINTF_UNBOUNDED_PRECISION
 
+/* Define if the vasnprintf implementation needs special code for supporting
+   large widths without arbitrary bounds. */
+#undef NEED_PRINTF_UNBOUNDED_WIDTH
+
 /* Define to 1 if realloc should abort upon undefined behaviour. */
 #undef NEED_SANITIZED_REALLOC
 

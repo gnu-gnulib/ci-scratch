@@ -20090,6 +20090,7 @@ else case e in #(
 /* end confdefs.h.  */
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 static char buf[10000];
 int main ()
@@ -20114,6 +20115,15 @@ int main ()
       || buf[1] != '.'
       || strcmp (buf + 5117, "0000") != 0)
     result |= 8;
+  {
+    char *mem = (char *) malloc (3000000 + 3 + 1);
+    if (mem != NULL)
+      {
+        if (sprintf (mem, "%.3000000d %d", 1, 33, 44) < 3000000 + 3)
+          result |= 16;
+        free (mem);
+      }
+  }
   return result;
 }
 _ACEOF
@@ -20134,6 +20144,63 @@ esac
 fi
 { printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_func_printf_precision" >&5
 printf '%s\n' "$gl_cv_func_printf_precision" >&6; }
+
+
+
+     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether printf supports large widths" >&5
+printf %s "checking whether printf supports large widths... " >&6; }
+if test ${gl_cv_func_printf_width+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e)
+      if test "$cross_compiling" = yes
+then :
+
+         case "$host_os" in
+           # Guess no only on native Windows.
+           mingw* | windows* | pw*) gl_cv_func_printf_width="guessing no" ;;
+           *)                       gl_cv_func_printf_width="guessing yes" ;;
+         esac
+
+else case e in #(
+  e) cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+
+#include <stdio.h>
+#include <stdlib.h>
+int main ()
+{
+  int result = 0;
+  {
+    char *mem = (char *) malloc (3000000 + 3 + 1);
+    if (mem != NULL)
+      {
+        if (sprintf (mem, "%3000000d %d", 1, 33, 44) < 3000000 + 3)
+          result |= 1;
+        free (mem);
+      }
+  }
+  return result;
+}
+_ACEOF
+if ac_fn_c_try_run "$LINENO"
+then :
+  gl_cv_func_printf_width=yes
+else case e in #(
+  e) gl_cv_func_printf_width=no ;;
+esac
+fi
+rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
+  conftest.$ac_objext conftest.beam conftest.$ac_ext ;;
+esac
+fi
+
+     ;;
+esac
+fi
+{ printf '%s\n' "$as_me:${as_lineno-$LINENO}: result: $gl_cv_func_printf_width" >&5
+printf '%s\n' "$gl_cv_func_printf_width" >&6; }
 
 
 
@@ -20487,6 +20554,7 @@ printf '%s\n' "$gl_cv_func_snprintf_truncation_c99" >&6; }
 
 
 
+
   gl_cv_func_snprintf_posix=no
   ac_fn_c_check_func "$LINENO" "snprintf" "ac_cv_func_snprintf"
 if test "x$ac_cv_func_snprintf" = xyes
@@ -20814,21 +20882,25 @@ printf '%s\n' "$gl_cv_func_vsnprintf_zerosize_c99" >&6; }
                                                                           *yes)
                                                                             case "$gl_cv_func_printf_precision" in
                                                                               *yes)
-                                                                                case "$gl_cv_func_printf_enomem" in
+                                                                                case "$gl_cv_func_printf_width" in
                                                                                   *yes)
-                                                                                    case "$gl_cv_func_snprintf_truncation_c99" in
+                                                                                    case "$gl_cv_func_printf_enomem" in
                                                                                       *yes)
-                                                                                        case "$gl_cv_func_snprintf_retval_c99" in
+                                                                                        case "$gl_cv_func_snprintf_truncation_c99" in
                                                                                           *yes)
-                                                                                            case "yes" in
+                                                                                            case "$gl_cv_func_snprintf_retval_c99" in
                                                                                               *yes)
-                                                                                                case "$gl_cv_func_snprintf_size1" in
+                                                                                                case "yes" in
                                                                                                   *yes)
-                                                                                                    case "$gl_cv_func_vsnprintf_zerosize_c99" in
+                                                                                                    case "$gl_cv_func_snprintf_size1" in
                                                                                                       *yes)
-                                                                                                        # snprintf exists and is
-                                                                                                        # already POSIX compliant.
-                                                                                                        gl_cv_func_snprintf_posix=yes
+                                                                                                        case "$gl_cv_func_vsnprintf_zerosize_c99" in
+                                                                                                          *yes)
+                                                                                                            # snprintf exists and is
+                                                                                                            # already POSIX compliant.
+                                                                                                            gl_cv_func_snprintf_posix=yes
+                                                                                                            ;;
+                                                                                                        esac
                                                                                                         ;;
                                                                                                     esac
                                                                                                     ;;
@@ -27492,8 +27564,8 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
         LIBS="$saved_LIBS"
         test $gl_pthread_api = yes && break
       done
-      echo "$as_me:27495: gl_pthread_api=$gl_pthread_api" >&5
-      echo "$as_me:27496: LIBPTHREAD=$LIBPTHREAD" >&5
+      echo "$as_me:27567: gl_pthread_api=$gl_pthread_api" >&5
+      echo "$as_me:27568: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
       # On Linux with glibc >= 2.34, and on Hurd with glibc >= 2.43, libc
@@ -27542,7 +27614,7 @@ rm -rf conftest*
   *) :
      ;;
 esac
-      echo "$as_me:27545: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:27617: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -27794,7 +27866,7 @@ fi
 fi
 
 fi
-      echo "$as_me:27797: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:27869: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -28084,8 +28156,8 @@ rm -f core conftest.err conftest.$ac_objext conftest.beam \
         LIBS="$saved_LIBS"
         test $gl_pthread_api = yes && break
       done
-      echo "$as_me:28087: gl_pthread_api=$gl_pthread_api" >&5
-      echo "$as_me:28088: LIBPTHREAD=$LIBPTHREAD" >&5
+      echo "$as_me:28159: gl_pthread_api=$gl_pthread_api" >&5
+      echo "$as_me:28160: LIBPTHREAD=$LIBPTHREAD" >&5
 
       gl_pthread_in_glibc=no
       # On Linux with glibc >= 2.34, and on Hurd with glibc >= 2.43, libc
@@ -28134,7 +28206,7 @@ rm -rf conftest*
   *) :
      ;;
 esac
-      echo "$as_me:28137: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
+      echo "$as_me:28209: gl_pthread_in_glibc=$gl_pthread_in_glibc" >&5
 
       # Test for libpthread by looking for pthread_kill.
       if test $gl_pthread_api = yes && test -z "$LIBPTHREAD"
@@ -28386,7 +28458,7 @@ fi
 fi
 
 fi
-      echo "$as_me:28389: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
+      echo "$as_me:28461: LIBPMULTITHREAD=$LIBPMULTITHREAD" >&5
 
 fi
     { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether POSIX threads API is available" >&5
@@ -38352,6 +38424,18 @@ printf '%s\n' "#define NEED_PRINTF_DOUBLE 1" >>confdefs.h
 
 
 printf '%s\n' "#define NEED_PRINTF_LONG_DOUBLE 1" >>confdefs.h
+
+      ;;
+  esac
+
+
+
+  case "$gl_cv_func_printf_width" in
+    *yes)
+      ;;
+    *)
+
+printf '%s\n' "#define NEED_PRINTF_UNBOUNDED_WIDTH 1" >>confdefs.h
 
       ;;
   esac
